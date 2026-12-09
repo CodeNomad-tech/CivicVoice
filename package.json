@@ -1,0 +1,16 @@
+{
+  "name": "civicvoice-zambia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intelligent Citizen Feedback and Public Service Monitoring System for Zambia (academic pilot)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "setup": "node server/scripts/setup-env.cjs && npm run seed --prefix server",
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
